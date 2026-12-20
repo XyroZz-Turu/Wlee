@@ -11,8 +11,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: unzip -q WeaponClasses.zip
+      - run: unzip -q "$(ls WeaponClasses*.zip | sort -V | tail -1)"
       - run: cd WeaponClasses && mvn -B package
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "build-${{ github.run_number }}" WeaponClasses/target/*.jar --title "WeaponClasses ${{ github.run_number }}" --notes "jar siap pakai"
+        run: gh release create "build-${{ github.run_number }}" WeaponClasses/target/*.jar --title "WeaponClasses ${{ github.run_number }}" --notes "jar siap dipakai"
